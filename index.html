@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sage Dental — Стоматология, которой доверяют</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --milk: #F7F5F0;
+    --sage: #DCE5DD;
+    --pine: #526B60;
+    --pine-dark: #3f5249;
+    --graphite: #333B37;
+    --graphite-light: #5a635e;
+    --shadow: 0 10px 40px rgba(51, 59, 55, 0.08);
+    --shadow-hover: 0 20px 50px rgba(51, 59, 55, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--milk);
+    color: var(--graphite);
+    line-height: 1.7;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* HEADER */
+  header {
+    background: rgba(247, 245, 240, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(51, 59, 55, 0.06);
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--graphite);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--pine);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--milk);
+    font-size: 18px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--graphite);
+    font-size: 15px;
+    font-weight: 400;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--pine); }
+  .nav-contact {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-phone {
+    color: var(--graphite);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 30px;
+    height: 24px;
+    position: relative;
+  }
+  .burger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--graphite);
+    transition: 0.3s;
+  }
+  .burger span:nth-child(1) { top: 0; }
+  .burger span:nth-child(2) { top: 11px; }
+  .burger span:nth-child(3) { top: 22px; }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 120px;
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: var(--sage);
+    color: var(--pine-dark);
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 5vw, 64px);
+    margin-bottom: 24px;
+    color: var(--graphite);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pine);
+    font-weight: 400;
+  }
+  .hero-text {
+    font-size: 18px;
+    color: var(--graphite-light);
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--pine);
+    color: var(--milk);
+  }
+  .btn-primary:hover {
+    background: var(--pine-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(82, 107, 96, 0.25);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--graphite);
+    border: 1px solid rgba(51, 59, 55, 0.2);
+  }
+  .btn-ghost:hover {
+    border-color: var(--pine);
+    color: var(--pine);
+  }
+  .hero-contacts {
+    display: flex;
+    gap: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(51, 59, 55, 0.1);
+  }
+  .hero-contact-item {
+    font-size: 14px;
+  }
+  .hero-contact-item .label {
+    color: var(--graphite-light);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .hero-contact-item .value {
+    color: var(--graphite);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .hero-image {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    box-shadow: var(--shadow);
+  }
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(51, 59, 55, 0.2));
+  }
+  .hero-float-card {
+    position: absolute;
+    bottom: 30px;
+    left: -40px;
+    background: var(--milk);
+    padding: 20px 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero-float-card .stars { color: #d4a84b; font-size: 14px; }
+  .hero-float-card .rating-text { font-size: 13px; color: var(--graphite-light); }
+  .hero-float-card .rating-text strong { color: var(--graphite); display: block; font-size: 15px; }
+
+  /* SECTIONS */
+  section { padding: 100px 0; }
+  .section-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 70px;
+  }
+  .section-label {
+    display: inline-block;
+    color: var(--pine);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .section-title {
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    color: var(--graphite-light);
+    font-size: 17px;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--milk);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(51, 59, 55, 0.06);
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+  }
+  .service-image {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+  .service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .service-card:hover .service-image img {
+    transform: scale(1.05);
+  }
+  .service-content {
+    padding: 28px;
+  }
+  .service-content h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .service-content p {
+    color: var(--graphite-light);
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .service-link {
+    color: var(--pine);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* ADVANTAGES */
+  .advantages {
+    background: var(--sage);
+    border-radius: 32px;
+    margin: 0 24px;
+    padding: 100px 40px;
+  }
+  .advantages .container { padding: 0; }
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+  }
+  .adv-item {
+    text-align: center;
+  }
+  .adv-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--milk);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+  }
+  .adv-item h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  .adv-item p {
+    color: var(--graphite-light);
+    font-size: 15px;
+  }
+
+  /* DOCTORS */
+  .doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+  }
+  .doctor-card {
+    background: var(--milk);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(51, 59, 55, 0.06);
+    transition: all 0.4s ease;
+  }
+  .doctor-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+  }
+  .doctor-photo {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: var(--sage);
+  }
+  .doctor-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .doctor-info {
+    padding: 32px;
+  }
+  .doctor-info h3 {
+    font-size: 26px;
+    margin-bottom: 6px;
+  }
+  .doctor-specialty {
+    color: var(--pine);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .doctor-meta {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .doctor-meta li {
+    padding: 10px 0;
+    border-top: 1px solid rgba(51, 59, 55, 0.08);
+    font-size: 14px;
+    color: var(--graphite-light);
+    display: flex;
+    justify-content: space-between;
+  }
+  .doctor-meta li strong {
+    color: var(--graphite);
+    font-weight: 500;
+  }
+  .doctor-card .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* PRICES */
+  .prices {
+    background: var(--milk);
+  }
+  .price-table {
+    background: var(--milk);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(51, 59, 55, 0.08);
+  }
+  .price-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    padding: 22px 32px;
+    border-bottom: 1px solid rgba(51, 59, 55, 0.06);
+    align-items: center;
+    transition: background 0.2s;
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-row:hover { background: var(--sage); }
+  .price-name {
+    font-weight: 500;
+    color: var(--graphite);
+  }
+  .price-name small {
+    display: block;
+    color: var(--graphite-light);
+    font-weight: 400;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .price-value {
+    color: var(--pine);
+    font-weight: 600;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  /* GALLERY */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 220px);
+    gap: 16px;
+  }
+  .gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+
+  /* REVIEWS */
+  .reviews {
+    background: var(--sage);
+    border-radius: 32px;
+    margin: 0 24px;
+    padding: 100px 40px;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .review-card {
+    background: var(--milk);
+    padding: 32px;
+    border-radius: 20px;
+    position: relative;
+  }
+  .review-stars {
+    color: #d4a84b;
+    margin-bottom: 16px;
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+  .review-text {
+    color: var(--graphite);
+    font-size: 15px;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(51, 59, 55, 0.08);
+  }
+  .review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--pine-dark);
+    font-size: 18px;
+  }
+  .review-author-name {
+    font-weight: 500;
+    color: var(--graphite);
+  }
+  .review-author-meta {
+    font-size: 13px;
+    color: var(--graphite-light);
+  }
+
+  /* FAQ */
+  .faq-list {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    background: var(--milk);
+    border: 1px solid rgba(51, 59, 55, 0.08);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .faq-item.active {
+    background: var(--sage);
+    border-color: transparent;
+  }
+  .faq-question {
+    padding: 24px 28px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-weight: 500;
+    font-size: 17px;
+    color: var(--graphite);
+  }
+  .faq-toggle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--milk);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    font-size: 18px;
+    color: var(--pine);
+  }
+  .faq-item.active .faq-toggle {
+    transform: rotate(45deg);
+    background: var(--pine);
+    color: var(--milk);
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .faq-answer-inner {
+    padding: 0 28px 24px;
+    color: var(--graphite-light);
+    font-size: 15px;
+  }
+
+  /* CONTACTS */
+  .contacts {
+    background: var(--graphite);
+    color: var(--milk);
+    border-radius: 32px;
+    margin: 0 24px 80px;
+    padding: 80px 40px;
+  }
+  .contacts .section-title { color: var(--milk); }
+  .contacts .section-subtitle { color: rgba(247, 245, 240, 0.7); }
+  .contacts .section-label { color: var(--sage); }
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    margin-top: 60px;
+  }
+  .contact-info-list {
+    list-style: none;
+    margin-bottom: 40px;
+  }
+  .contact-info-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(247, 245, 240, 0.1);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .contact-info-list .icon {
+    width: 40px;
+    height: 40px;
+    background: var(--pine);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .contact-info-list .label {
+    font-size: 12px;
+    color: rgba(247, 245, 240, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .contact-info-list .value {
+    color: var(--milk);
+    font-size: 16px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .contact-info-list .value:hover { color: var(--sage); }
+
+  .contact-form {
+    background: rgba(247, 245, 240, 0.05);
+    padding: 36px;
+    border-radius: 20px;
+    border: 1px solid rgba(247, 245, 240, 0.1);
+  }
+  .contact-form h3 {
+    color: var(--milk);
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .contact-form > p {
+    color: rgba(247, 245, 240, 0.6);
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+  .form-field {
+    margin-bottom: 16px;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(247, 245, 240, 0.08);
+    border: 1px solid rgba(247, 245, 240, 0.15);
+    border-radius: 12px;
+    color: var(--milk);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border 0.2s;
+  }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: rgba(247, 245, 240, 0.4);
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--sage);
+  }
+  .form-field select option { background: var(--graphite); }
+  .contact-form .btn-primary {
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  .form-note {
+    font-size: 12px;
+    color: rgba(247, 245, 240, 0.4);
+    margin-top: 14px;
+    text-align: center;
+  }
+
+  .map-wrap {
+    margin-top: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 320px;
+    background: var(--pine-dark);
+    position: relative;
+  }
+  .map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(0.3) contrast(0.95);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--graphite-light);
+    font-size: 14px;
+  }
+
+  /* FLOATING CTA (mobile) */
+  .floating-cta {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 90;
+    display: none;
+  }
+  .floating-cta .btn {
+    width: 100%;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(82, 107, 96, 0.4);
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-image { max-width: 400px; margin: 0 auto; }
+    .hero-float-card { left: 20px; bottom: 20px; }
+    .contacts-grid { grid-template-columns: 1fr; gap: 30px; }
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 180px);
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .gallery-item:nth-child(4) { grid-column: span 1; }
+    .floating-cta { display: block; }
+    body { padding-bottom: 90px; }
+  }
+
+  @media (max-width: 680px) {
+    .nav-links, .nav-phone { display: none; }
+    .burger { display: block; }
+    section { padding: 70px 0; }
+    .advantages, .reviews, .contacts { padding: 60px 24px; margin: 0 16px; border-radius: 24px; }
+    .hero { padding: 50px 0 80px; }
+    .hero-contacts { flex-direction: column; gap: 16px; }
+    .price-row { padding: 18px 20px; }
+    .contact-form { padding: 24px; }
+    .section-header { margin-bottom: 50px; }
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 320px;
+    height: 100vh;
+    background: var(--milk);
+    padding: 80px 30px 30px;
+    transition: right 0.4s ease;
+    z-index: 99;
+    box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+  }
+  .mobile-menu.open { right: 0; }
+  .mobile-menu ul { list-style: none; }
+  .mobile-menu li { padding: 16px 0; border-bottom: 1px solid rgba(51, 59, 55, 0.08); }
+  .mobile-menu a {
+    text-decoration: none;
+    color: var(--graphite);
+    font-size: 17px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="nav">
+      <a href="#" class="logo">
+        <span class="logo-mark">✦</span>
+        Sage Dental
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#doctors">Врачи</a></li>
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#gallery">Клиника</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <div class="nav-contact">
+        <a href="tel:8888888" class="nav-phone">8 888 888</a>
+        <a href="#contacts" class="btn btn-primary" style="padding: 12px 24px; font-size: 14px;">Записаться</a>
+        <button class="burger" id="burger"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#doctors">Врачи</a></li>
+    <li><a href="#prices">Цены</a></li>
+    <li><a href="#gallery">Клиника</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#faq">Вопросы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="fade-up">
+        <span class="hero-badge">Стоматология в вашем городе</span>
+        <h1>Забота об улыбке — <em>искусство</em>, которому мы доверяем</h1>
+        <p class="hero-text">Современная стоматологическая клиника с командой опытных врачей. Бережное лечение, честные цены и атмосфера, в которой хочется остаться.</p>
+        <div class="hero-buttons">
+          <a href="#contacts" class="btn btn-primary">Записаться на приём →</a>
+          <a href="#services" class="btn btn-ghost">Наши услуги</a>
+        </div>
+        <div class="hero-contacts">
+          <div class="hero-contact-item">
+            <span class="label">Телефон</span>
+            <a href="tel:8888888" class="value">8 888 888</a>
+          </div>
+          <div class="hero-contact-item">
+            <span class="label">Адрес</span>
+            <span class="value">ул. Садовая, 12</span>
+          </div>
+          <div class="hero-contact-item">
+            <span class="label">Часы работы</span>
+            <span class="value">Пн–Вс · 9:00–21:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image fade-up">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="Интерьер клиники">
+        <div class="hero-float-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="rating-text"><strong>4.9 из 5</strong>более 320 отзывов</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-label">Направления</span>
+      <h2 class="section-title">Услуги и направления лечения</h2>
+      <p class="section-subtitle">Полный спектр стоматологической помощи — от профилактики до сложных реставраций</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-image">
+          <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600&q=80" alt="Лечение зубов">
+        </div>
+        <div class="service-content">
+          <h3>Лечение зубов</h3>
+          <p>Бережное лечение и восстановление с применением современных материалов.</p>
+          <a href="#contacts" class="service-link">Подробнее →</a>
+        </div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-image">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80" alt="Имплантация">
+        </div>
+        <div class="service-content">
+          <h3>Имплантация</h3>
+          <p>Восстановление утраченных зубов с пожизненной гарантией на импланты.</p>
+          <a href="#contacts" class="service-link">Подробнее →</a>
+        </div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-image">
+          <img src="https://images.unsplash.com/photo-1581585095852-6562ce1a2e8c?w=600&q=80" alt="Отбеливание">
+        </div>
+        <div class="service-content">
+          <h3>Отбеливание</h3>
+          <p>Эстетика и красота улыбки — безопасные профессиональные системы.</p>
+          <a href="#contacts" class="service-link">Подробнее →</a>
+        </div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-image">
+          <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt="Ортодонтия">
+        </div>
+        <div class="service-content">
+          <h3>Ортодонтия</h3>
+          <p>Исправление прикуса: элайнеры, брекет-системы для взрослых и детей.</p>
+          <a href="#contacts" class="service-link">Подробнее →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section style="padding: 40px 0;">
+  <div class="advantages fade-up">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Почему мы</span>
+        <h2 class="section-title">Преимущества клиники</h2>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-item">
+          <div class="adv-icon">🌿</div>
+          <h3>Без боли и стресса</h3>
+          <p>Современная анестезия и внимательный подход к каждому пациенту</p>
+        </div>
+        <div class="adv-item">
+          <div class="adv-icon">⚕️</div>
+          <h3>Опытные врачи</h3>
+          <p>Команда специалистов со стажем от 10 лет и постоянным обучением</p>
+        </div>
+        <div class="adv-item">
+          <div class="adv-icon">🔬</div>
+          <h3>Современное оборудование</h3>
+          <p>3D-томограф, микроскоп, цифровая диагностика</p>
+        </div>
+        <div class="adv-item">
+          <div class="adv-icon">💎</div>
+          <h3>Честные цены</h3>
+          <p>Фиксированная стоимость лечения без скрытых доплат</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-label">Команда</span>
+      <h2 class="section-title">Наши врачи</h2>
+      <p class="section-subtitle">Специалисты, которым доверяют своё здоровье сотни пациентов</p>
+    </div>
+    <div class="doctors-grid">
+      <div class="doctor-card fade-up">
+        <div class="doctor-photo">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80" alt="Доктор Регина Равильевна">
+        </div>
+        <div class="doctor-info">
+          <h3>Регина Равильевна</h3>
+          <div class="doctor-specialty">Терапевт · Эндодонтист</div>
+          <ul class="doctor-meta">
+            <li><span>Опыт работы</span><strong>14 лет</strong></li>
+            <li><span>Образование</span><strong>КГМУ, ординатура</strong></li>
+            <li><span>Специализация</span><strong>Лечение каналов</strong></li>
+          </ul>
+          <a href="#contacts" class="btn btn-primary">Записаться к врачу</a>
+        </div>
+      </div>
+      <div class="doctor-card fade-up">
+        <div class="doctor-photo">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80" alt="Доктор Козин Д.В.">
+        </div>
+        <div class="doctor-info">
+          <h3>Козин Дмитрий Валерьевич</h3>
+          <div class="doctor-specialty">Хирург · Имплантолог</div>
+          <ul class="doctor-meta">
+            <li><span>Опыт работы</span><strong>18 лет</strong></li>
+            <li><span>Образование</span><strong>Первый МГМУ, PhD</strong></li>
+            <li><span>Специализация</span><strong>Имплантация All-on-4</strong></li>
+          </ul>
+          <a href="#contacts" class="btn btn-primary">Записаться к врачу</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices" class="prices">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-label">Стоимость</span>
+      <h2 class="section-title">Цены на услуги</h2>
+      <p class="section-subtitle">Окончательная стоимость определяется после консультации</p>
+    </div>
+    <div class="price-table fade-up">
+      <div class="price-row">
+        <div class="price-name">Консультация врача<small>Первичный осмотр, составление плана лечения</small></div>
+        <div class="price-value">бесплатно</div>
+      </div>
+      <div class="price-row">
+        <div class="price-name">Лечение кариеса<small>Анестезия, работа, пломба</small></div>
+        <div class="price-value">от 4 500 ₽</div>
+      </div>
+      <div class="price-row">
+        <div class="price-name">Профессиональная чистка<small>Ультразвук + Air Flow + полировка</small></div>
+        <div class="price-value">5 900 ₽</div>
+      </div>
+      <div class="price-row">
+        <div class="price-name">Отбеливание Zoom 4<small>Процедура «под ключ» за 1 визит</small></div>
+        <div class="price-value">24 000 ₽</div>
+      </div>
+      <div class="price-row">
+        <div class="price-name">Имплантация под ключ<small>Имплант + формирователь + коронка</small></div>
+        <div class="price-value">от 58 000 ₽</div>
+      </div>
+      <div class="price-row">
+        <div class="price-name">Элайнеры (полный курс)<small>Исправление прикуса за 9–18 месяцев</small></div>
+        <div class="price-value">от 180 000 ₽</div>
+      </div>
+      <div class="price-row">
+        <div class="price-name">Коронка из циркония<small>С работой и слепками</small></div>
+        <div class="price-value">от 28 000 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-label">Атмосфера</span>
+      <h2 class="section-title">Фотографии клиники</h2>
+      <p class="section-subtitle">Пространство, в котором хочется позаботиться о себе</p>
+    </div>
+    <div class="gallery-grid fade-up">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80" alt=""></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=500&q=80" alt=""></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=500&q=80" alt=""></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=900&q=80" alt=""></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581585095852-6562ce1a2e8c?w=500&q=80" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section style="padding: 40px 0;">
+  <div class="reviews fade-up">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Отзывы</span>
+        <h2 class="section-title">Что говорят пациенты</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Впервые за много лет не боялась идти к стоматологу. Регина Равильевна — настоящий профессионал, всё объяснила, сделала без боли. Клиника очень уютная.»</p>
+          <div class="review-author">
+            <div class="review-avatar">А</div>
+            <div>
+              <div class="review-author-name">Анна К.</div>
+              <div class="review-author-meta">Пациент · Октябрь 2026</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Ставил имплант у Дмитрия Валерьевича. Операция прошла быстро, восстановление комфортное. Спустя полгода — всё отлично, как свой зуб. Спасибо команде!»</p>
+          <div class="review-author">
+            <div class="review-avatar">М</div>
+            <div>
+              <div class="review-author-name">Михаил С.</div>
+              <div class="review-author-meta">Пациент · Сентябрь 2026</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Привела дочку на первый приём — администратор Медведка встретила очень тепло, ребёнок не испугался. Врач нашёл подход. Теперь ходим только сюда.»</p>
+          <div class="review-author">
+            <div class="review-avatar">Е</div>
+            <div>
+              <div class="review-author-name">Елена В.</div>
+              <div class="review-author-meta">Пациент · Ноябрь 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-label">Вопросы</span>
+      <h2 class="section-title">Ответы на частые вопросы</h2>
+    </div>
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <div class="faq-question">Больно ли лечить зубы в вашей клинике? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Мы используем современную анестезию последнего поколения и работаем в спокойном темпе. Большинство пациентов отмечают, что лечение проходит комфортно и безболезненно.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Сколько длится имплантация? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Сама установка импланта занимает 30–60 минут. Полное приживление — от 3 до 6 месяцев, после чего устанавливается коронка. На весь курс обычно уходит 4–8 месяцев.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Принимаете ли вы детей? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Да, мы принимаем пациентов с 3 лет. У нас есть врачи, специализирующиеся на детской стоматологии, и дружелюбная атмосфера, чтобы ребёнок не боялся.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Можно ли оплатить лечение в рассрочку? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Да, мы предлагаем беспроцентную рассрочку на срок до 12 месяцев на все виды лечения стоимостью от 30 000 ₽. Подробности уточняйте у администратора.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Даёте ли вы гарантию на работу? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Да. На терапевтическое лечение — 2 года, на импланты — пожизненная гарантия производителя, на ортопедические конструкции (коронки, виниры) — 5 лет.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts" style="padding: 40px 0 0;">
+  <div class="contacts fade-up">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Контакты</span>
+        <h2 class="section-title">Запишитесь на приём</h2>
+        <p class="section-subtitle">Администратор Медведка свяжется с вами в течение 15 минут</p>
+      </div>
+      <div class="contacts-grid">
+        <div>
+          <ul class="contact-info-list">
+            <li>
+              <div class="icon">📞</div>
+              <div>
+                <div class="label">Телефон</div>
+                <a href="tel:8888888" class="value">8 888 888</a>
+              </div>
+            </li>
+            <li>
+              <div class="icon">📍</div>
+              <div>
+                <div class="label">Адрес</div>
+                <span class="value">ул. Садовая, 12</span>
+              </div>
+            </li>
+            <li>
+              <div class="icon">🕐</div>
+              <div>
+                <div class="label">Часы работы</div>
+                <span class="value">Пн–Вс · 9:00–21:00</span>
+              </div>
+            </li>
+            <li>
+              <div class="icon">✉️</div>
+              <div>
+                <div class="label">Администратор</div>
+                <span class="value">Медведка</span>
+              </div>
+            </li>
+          </ul>
+          <div class="map-wrap">
+            <iframe src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=12" loading="lazy"></iframe>
+          </div>
+        </div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <h3>Запись на приём</h3>
+          <p>Оставьте заявку — мы перезвоним и подберём удобное время</p>
+          <div class="form-field">
+            <input type="text" placeholder="Ваше имя" required>
+          </div>
+          <div class="form-field">
+            <input type="tel" placeholder="Телефон" required>
+          </div>
+          <div class="form-field">
+            <select>
+              <option>Выберите услугу</option>
+              <option>Консультация</option>
+              <option>Лечение зубов</option>
+              <option>Имплантация</option>
+              <option>Отбеливание</option>
+              <option>Ортодонтия</option>
+              <option>Чистка</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <select>
+              <option>Выберите врача</option>
+              <option>Регина Равильевна</option>
+              <option>Козин Д.В.</option>
+              <option>Любой свободный</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Записаться →</button>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 Sage Dental. Все права защищены. Лицензия № ЛО-77-01-020226
+  </div>
+</footer>
+
+<!-- FLOATING CTA (mobile) -->
+<div class="floating-cta">
+  <a href="#contacts" class="btn btn-primary">Записаться на приём</a>
+</div>
+
+<script>
+  // Анимация появления при прокрутке
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // FAQ аккордеон
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const answer = item.querySelector('.faq-answer');
+      const isActive = item.classList.contains('active');
+
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('active');
+        i.querySelector('.faq-answer').style.maxHeight = null;
+      });
+
+      if (!isActive) {
+        item.classList.add('active');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Мобильное меню
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Обработка формы
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert('Спасибо! Администратор Медведка свяжется с вами в ближайшее время.');
+    e.target.reset();
+  }
+</script>
+
+</body>
+</html>
